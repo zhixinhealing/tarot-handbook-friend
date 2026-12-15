@@ -1996,6 +1996,9 @@ document.getElementById('rvBody').addEventListener('click',async e=>{const b=e.t
   else if(b.dataset.act==='fb'){const v=d.querySelector('.fb').value.trim();b.disabled=true;b.textContent='儲存中…';try{await RSTORE.upd(id,{feedback:v});b.textContent='已儲存'}catch(err){b.textContent='儲存失敗，再試一次'}b.disabled=false}
 });
 
+// 2026-12-15：每日抽牌日記改用 diary-v2.js（由私人版移植，本頁最後載入）。舊版段落完整保留在下面的註解裡；回復時把這三行改回「// ===== 每日抽牌日記 =====」，並刪掉段落結尾的「===== 舊版每日抽牌日記結束 */」
+function dSenseHTML(){return ''} // 頁面一開始畫牌義時暫用；diary-v2.js 載入後換成正式版本
+/* ===== 舊版每日抽牌日記（停用） =====
 // ===== 每日抽牌日記 =====
 const DQ=[['act','直覺裡，牌中的人在做什麼？'],['me','如果你也在畫面裡，你會是誰？'],['feel','你的感受是什麼？'],['echo','今天發生的事，和這張牌有沒有呼應？']];
 const DFP=['今日運勢','建議','心態'];
@@ -2317,6 +2320,7 @@ function dNote(t){const n=document.getElementById('dNote');if(n)n.textContent=t}
   dApply(Object.values(L0));
 })();
 
+===== 舊版每日抽牌日記結束 */
 // ===== 電腦版／手機版切換 =====
 (function(){const KEY='fz-tarot-layout',root=document.documentElement,btn=document.getElementById('layBtn'),mq=matchMedia('(min-width:900px)');let m=null;try{m=localStorage.getItem(KEY)}catch(e){}
   const apply=()=>{const wide=m?m==='wide':mq.matches;root.classList.toggle('wide',wide);if(btn){btn.textContent=wide?'📱 切換成手機版':'🖥 切換成電腦版';btn.setAttribute('aria-pressed',String(wide))}};
@@ -2377,6 +2381,8 @@ document.addEventListener('click',async e=>{
     nPaint();}
 },true);
 </script>
+<link rel="stylesheet" href="diary-v2.css">
+<script src="diary-v2.js"></script>
 <script src="learn.js"></script>
 <div class="bkp" id="bkPanel" hidden role="dialog" aria-modal="true" aria-labelledby="bkTitle"><div class="bkbox">
   <h3 id="bkTitle">💾 備份與還原</h3>

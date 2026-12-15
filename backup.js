@@ -31,14 +31,14 @@
     const c=current();
     const data={app:APP,version:VER,exportedAt:new Date().toISOString(),data:{readings:c.recs,diary:c.diary,notes:c.notes,learn:c.learn}};
     const blob=new Blob([JSON.stringify(data,null,1)],{type:'application/json'});
-    const d=new Date(),name=`塔羅手冊好友版備份-${d.getFullYear()}${pad(d.getMonth()+1)}${pad(d.getDate())}-${pad(d.getHours())}${pad(d.getMinutes())}.json`;
+    const d=new Date(),name=`塔羅手冊備份-${d.getFullYear()}${pad(d.getMonth()+1)}${pad(d.getDate())}-${pad(d.getHours())}${pad(d.getMinutes())}.json`;
     const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();
     setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000);
     msg('已匯出：'+name+'（還沒按「儲存」的日記草稿不會包含在內）');
   }
 
   function validate(o){
-    if(!isObj(o)||o.app!==APP||!isObj(o.data))throw new Error('這不是「塔羅牌義手冊（好友版）」的備份檔。');
+    if(!isObj(o)||o.app!==APP||!isObj(o.data))throw new Error('這不是「塔羅牌義手冊」的備份檔。');
     if(typeof o.version!=='number'||o.version>VER)throw new Error('這個備份檔的版本比較新，請先更新手冊再匯入。');
     const d=o.data;
     const recs=Array.isArray(d.readings)?d.readings.filter(r=>isObj(r)&&typeof r.id==='string'&&r.id):[];

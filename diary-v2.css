@@ -1,4 +1,4 @@
-/* 塔羅牌義手冊（好友版）：每日抽牌日記 V2 的樣式 */
+/* 塔羅牌義手冊（好友版）：每日抽牌日記 V3 的樣式 */
 .pvln{display:flex;gap:3px;justify-content:center;margin-top:4px}.dfcol{display:flex;flex-direction:column;align-items:center}.dfcol .pvln .pc{width:48px}.pvln .pc{width:40px;border-color:#7a6fae}
 .lnin{margin:4px 0 10px 34px}
 .lnguide{margin-top:10px;border:1px solid #d8d2ee;border-radius:10px;padding:8px 12px}.lnguide summary{cursor:pointer;font-weight:700;color:#6a5fa0}.lngb{font-size:.9rem;line-height:1.7}.lngb h4{margin:12px 0 4px;color:#4a3f8a}.lngb ul,.lngb ol{margin:4px 0;padding-left:1.4em}.lngb blockquote{margin:4px 0;padding:4px 10px;border-left:3px solid #7a6fae;background:rgba(122,111,174,.08)}.lngb table{border-collapse:collapse;width:100%;margin:4px 0}.lngb th,.lngb td{border:1px solid #d8d2ee;padding:4px 6px;text-align:left;vertical-align:top}.lngrp.lnin{border:1px dashed #7a6fae;border-radius:10px;padding:8px}
@@ -27,7 +27,7 @@
 .dsl.t{align-self:flex-start;background:var(--soft);border-radius:8px;padding:3px 10px;color:var(--line)}
 .dsl.ln{color:#6a5fa0}
 .dsl small{font-weight:500;color:var(--muted)}
-.dq2{margin:0!important;font-size:.76rem!important}
+.dhistory li div{white-space:pre-wrap;overflow-wrap:anywhere}
 .dro{font-size:.86rem;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--ink);line-height:1.55}
 .dro .hint{font-size:.78rem}
 .dlz{display:flex;flex-direction:column;gap:8px;border-top:2px dotted #b9b2dc;padding-top:10px;min-width:0}
@@ -38,7 +38,6 @@
 .dpc .lnin{margin:0}
 .dpc .lnpair,.dpc .lnpair.l3{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 .dpc .lnhd span{min-width:0;overflow-wrap:anywhere}
-.dpc .mchip.ev{max-width:100%}
 .rx textarea.dta{min-height:3.2em}
 .dbots{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;align-items:start}
 @media (min-width:768px){.dbots.two{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -53,3 +52,7 @@ html.wide #diaryBody{grid-template-columns:minmax(0,1fr)}
 html.wide #dEd{grid-column:1;grid-row:1}
 html.wide #dRest{grid-column:1;grid-row:2;position:static}
 html.wide .drestb{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}
+/* 2026-12-18 今日整體雷諾曼提問文字、同組重複提示 */
+.dlw .lnask{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin:6px 0;padding:8px 10px;border:1px dashed currentColor;border-radius:8px}
+.dlw .lnaskt{margin:0;flex:1 1 14em;min-width:0;user-select:text;-webkit-user-select:text;overflow-wrap:anywhere}
+.lnwarn{margin:4px 0 0;color:#a33;font-weight:600;overflow-wrap:anywhere}

@@ -1,9 +1,9 @@
-/* 塔羅牌義手冊（好友版）：每日抽牌日記 V2。由私人版移植，資料只存在這個瀏覽器（fz-tarot-diary）。 */
+/* 塔羅牌義手冊（好友版）：每日抽牌日記 V3。由私人版移植，資料只存在這個瀏覽器（fz-tarot-diary）。 */
 // ===== 每日抽牌日記 =====
 const DQ=[['act','直覺裡，牌中的人在做什麼？'],['me','如果你也在畫面裡，你會是誰？'],['feel','你的感受是什麼？'],['echo','今天發生的事，和這張牌有沒有呼應？']];
 const DFP=['今日運勢','建議','心態'];
-// 四個固定牌位：key、名稱、晚上連結事件的問法
-const DK=[['diary','日記','對上今天哪件事？'],['fort','運勢','事情怎麼發展？對上哪件事？'],['adv','建議','我怎麼應對？這個建議有用嗎？'],['mind','心態','問這個問題的當下，我其實是用什麼心態面對今天？']];
+// 四個固定牌位：key、名稱
+const DK=[['diary','日記'],['fort','運勢'],['adv','建議'],['mind','心態']];
 const DMATCH=['吻合','部分吻合','不吻合','還不確定'];
 var DSENSE={}; // 個人牌義：牌名 → [{date,pos,text}]
 let DTAB=null,DRESTOPEN=false;
@@ -38,12 +38,25 @@ const dLnTag=d=>{const a=dLnAll(d);return a.length?a.map(x=>rEsc(x.c)).join('＋
 const dLnPos=to=>(DLTO.find(o=>o[0]===to)||['',''])[1];
 function dLnCardOf(d,to){return to==='diary'?d.diary:dCardOf(d,to)}
 const DLN_GUIDE=()=>`<details class="lnguide"${window.DLNG_OPEN?' open':''} ontoggle="window.DLNG_OPEN=this.open"><summary>📘 塔羅 × 雷諾曼｜雙牌系統補充解讀練習</summary><div class="lngb"><h4>一、練習目的</h4><p>透過塔羅與雷諾曼兩套系統搭配，練習不同牌卡之間的交叉解讀。</p><ul><li><b>塔羅：</b>提供核心狀況、心理狀態、發展脈絡與方向。</li><li><b>雷諾曼：</b>補充具體事件、人物、環境、互動與可能發生的情況。</li></ul><p>練習重點不是讓兩套牌說出相同答案，而是觀察雷諾曼如何補充、延伸或提供不同角度的訊息。</p><h4>二、抽牌流程</h4><p><b>第一階段：塔羅</b></p><ol><li>先確定占卜問題及牌陣。</li><li>洗牌一次。</li><li>依照牌陣順序抽出塔羅牌。</li><li>先完成塔羅各位置的初步解讀。</li></ol><p><b>第二階段：雷諾曼</b></p><ol><li>洗牌一次，設定本次補充解讀的整體目的。</li><li>依照塔羅牌陣的位置，逐一補充。</li><li>每個位置抽取兩張雷諾曼牌。</li><li>不需要每個位置重新洗牌。</li><li>每次抽牌前，將注意力集中在目前要補充的位置。</li><li>抽出的牌不放回牌堆，依序完成所有位置。</li></ol><p><b>整體洗牌時的心念</b></p><blockquote>「請針對目前的塔羅牌陣，透過雷諾曼補充各個位置尚未呈現的具體訊息，幫助我更深入理解這次占卜的內容。」</blockquote><p><b>每個位置抽牌時的通用句型</b></p><blockquote>「請針對目前塔羅牌的 OO 位置補充，呈現更具體的訊息。」</blockquote><p>不需要每次重新說明整個問題，只要切換目前的位置焦點即可。</p><h4>三、不同牌位的補充提問</h4><table><thead><tr><th>塔羅位置</th><th>雷諾曼補充方向</th></tr></thead><tbody><tr><td>過去</td><td>補充過去影響目前狀況的具體因素。</td></tr><tr><td>現在</td><td>補充目前實際面臨的情況。</td></tr><tr><td>未來</td><td>補充未來可能出現的具體發展。</td></tr><tr><td>建議</td><td>補充可以採取的具體行動。</td></tr><tr><td>整體運勢</td><td>補充當下整體環境與可能發生的事情。</td></tr><tr><td>工作／學習</td><td>補充實際工作情況、互動及發展。</td></tr><tr><td>人際／感情</td><td>補充人物互動、關係及相關事件。</td></tr></tbody></table><h4>四、雷諾曼雙牌解讀原則</h4><p>每個位置抽兩張牌，以兩張牌的組合進行解讀。練習順序：</p><ol><li>分別列出兩張牌的核心關鍵字。</li><li>思考兩張牌組合後形成什麼訊息。</li><li>嘗試將抽象牌義轉換成具體情境。</li><li>回頭對照塔羅，確認雷諾曼補充了什麼。</li></ol><p>例如：塔羅：寶劍八；雷諾曼：鳥＋魚。可能的思考方向：</p><ul><li>工作或財務方面的討論。</li><li>對收入或金錢產生不確定感。</li><li>溝通與財務議題交織，形成心理壓力。</li></ul><p>以上是練習思考方向，不代表唯一答案，仍須依照原始問題及實際牌面判斷。</p><h4>五、三層整合解讀法</h4><p>完成兩套牌的解讀後，進行三個層次的整理：</p><p><b>第一層｜塔羅核心</b></p><ul><li>目前的核心狀況是什麼？</li><li>當事人的心理狀態與發展脈絡是什麼？</li></ul><p><b>第二層｜雷諾曼補充</b></p><ul><li>可能涉及哪些具體事件？</li><li>有哪些人物、環境或外在因素？</li><li>兩張牌組合起來呈現什麼情境？</li></ul><p><b>第三層｜整合判讀</b></p><ul><li>兩套牌有哪些共同訊息？</li><li>雷諾曼補充了哪些塔羅沒有明確呈現的細節？</li><li>是否出現不同觀點？</li><li>最後可以給出什麼具體建議？</li></ul><h4>六、幫客人占卜時的應用</h4><p>這套方法同樣適用於正式諮詢。基本原則：</p><ol><li>先依照客人的原始問題使用塔羅建立牌陣。</li><li>完成塔羅初步解讀。</li><li>再使用雷諾曼補充各個需要深入理解的位置。</li><li>每個位置抽兩張雷諾曼。</li><li>不預設雷諾曼一定要支持塔羅的原始解讀。</li><li>若兩套牌呈現不同角度，應保留差異並進一步分析。</li></ol><h4>七、日常練習紀錄重點</h4><p>每次練習建議保留：</p><ul><li>日期</li><li>原始占卜問題</li><li>塔羅牌陣及各位置牌面</li><li>塔羅初步解讀</li><li>各位置的兩張雷諾曼</li><li>雷諾曼雙牌組合解讀</li><li>雷諾曼補充了什麼</li><li>兩套牌的整合結果</li><li>自己的原始聯想</li><li>事後實際情況與復盤</li></ul><h4>八、最重要的學習原則</h4><p><b>塔羅負責建立脈絡，雷諾曼負責具體化訊息，最後由占卜者整合判讀。</b></p><p>不要讓塔羅的牌義限制雷諾曼的解讀，也不要為了讓兩套牌一致而刻意修改牌義。</p><p>透過持續練習，培養獨立解讀雷諾曼雙牌組合的能力，逐步建立自己的交叉解牌邏輯。</p></div></details>`;
+// 舊版：所有雷諾曼共用一份防重複名單（2026-12-18 起不再使用，保留）
 function dLnUsed(d){return new Set([].concat(d.lena?d.lena.cards:[],d.lenw?d.lenw.cards:[]).map(x=>x.c).filter(Boolean))}
+// 2026-12-18 雷諾曼防重複分三組：①日記 ②今日運勢＋建議＋心態 ③今日整體（lenw）。各組獨立洗牌，不同組可以抽到相同的牌，同一組內不重複
+const DLN_SET={diary:'diary',fort:'fam',adv:'fam',mind:'fam'};
+const dLnSet=to=>DLN_SET[to]||('x:'+to);
+const dLnSetName=to=>dLnSet(to)==='fam'?'今日運勢、建議、心態':(dLnPos(to)||'這個位置');
+// 這個牌位所屬群組已用的牌：Map(牌→用在哪個位置)。skip＝不算的那一格（lena 索引）
+function dLnUsedAt(d,k,skip){const s=dLnSet(k),m=new Map();(d.lena?d.lena.cards:[]).forEach((x,i)=>{if(x.c&&i!==skip&&dLnSet(x.to)===s&&!m.has(x.c))m.set(x.c,dLnPos(x.to)||'這組')});return m}
+// 今日整體雷諾曼自己一組
+function dLwUsed(d,skip){const m=new Map();(d.lenw?d.lenw.cards:[]).forEach((x,i)=>{if(x.c&&i!==skip&&!m.has(x.c))m.set(x.c,'今日整體')});return m}
+// 同組其他格已用的牌直接不列出（自己這格的牌照常顯示）；別組用過的牌照常可選
+function dLnOpts(v,used){return '<option value="">— 選雷諾曼 —</option>'+LEN_CARDS.map(x=>x===v?`<option selected>${rEsc(x)}</option>`:used.has(x)?'':`<option>${rEsc(x)}</option>`).join('')}
+let DLN_WARN=null;
+const dLnWarn=k=>DLN_WARN&&DLN_WARN.k===k?`<p class="hint lnwarn" role="alert">${rEsc(DLN_WARN.msg)}</p>`:'';
 function dLnInline(d,k){
   const L=d.lena?d.lena.cards:[],G=d.lena?lnGroups(L):new Map(),e=[...G.entries()].find(([g,ix])=>L[ix[0]].to===k);
   if(!e)return `<div class="lnin"><button type="button" class="hdraw" id="dladdk" data-k="${k}">🔮 雷諾曼補充這張</button></div>`;
-  const [g,ix]=e,used=dLnUsed(d);
-  return `<div class="lngrp lnin" data-dlg="${g}"><div class="lnhd"><b class="lnb">雷</b><span>雷諾曼補充「${dLnPos(k)}」</span><button type="button" class="xb" id="dlrmg" aria-label="拿掉這組雷諾曼">✕</button></div><div class="lnpair${ix.length>2?' l3':''}">${ix.map((j,n)=>`<div class="lnone" data-li="${j}"><select class="dls" aria-label="雷諾曼：選牌">${lnOpts(L[j].c,used)}</select><small>${L[j].c?rEsc(lnKw(L[j].c)):'&nbsp;'}${n===2?' <button type="button" class="xb" id="dlrm3" aria-label="移除第三張">✕</button>':''}</small></div>`).join('')}</div><div class="btns" style="margin:0"><button type="button" class="hdraw" id="dlrandg">🎲 抽</button>${ix.length<3?'<button type="button" class="lnk" id="dladd3">＋ 第三張</button>':''}</div></div>`}
+  const [g,ix]=e,used=dLnUsedAt(d,k);
+  return `<div class="lngrp lnin" data-dlg="${g}"><div class="lnhd"><b class="lnb">雷</b><span>雷諾曼補充「${dLnPos(k)}」</span><button type="button" class="xb" id="dlrmg" aria-label="拿掉這組雷諾曼">✕</button></div><div class="lnpair${ix.length>2?' l3':''}">${ix.map((j,n)=>`<div class="lnone" data-li="${j}"><select class="dls" aria-label="雷諾曼：選牌">${dLnOpts(L[j].c,used)}</select><small>${L[j].c?rEsc(lnKw(L[j].c)):'&nbsp;'}${n===2?' <button type="button" class="xb" id="dlrm3" aria-label="移除第三張">✕</button>':''}</small></div>`).join('')}</div>${dLnWarn('g'+g)}<div class="btns" style="margin:0"><button type="button" class="hdraw" id="dlrandg">🎲 抽</button>${ix.length<3?'<button type="button" class="lnk" id="dladd3">＋ 第三張</button>':''}</div></div>`}
 // 這個牌位自己的雷諾曼（不含今日整體雷諾曼）
 function dLnGroupOf(d,k){const L=d.lena?d.lena.cards:[];if(!L.length)return null;const G=lnGroups(L);const e=[...G.entries()].find(([g,ix])=>L[ix[0]].to===k);return e?e[1].map(j=>L[j]):null}
 // 舊紀錄相容：以前雷諾曼只有一格共用解讀 in_lena。那天只有整體雷諾曼（沒有各位置補充）時，in_lena 就是整體解讀，直接沿用原欄位，不搬移資料
@@ -67,24 +80,44 @@ const DINK={'今日運勢':'in_fort','建議':'in_adv','心態':'in_mind'};
 const DNAME={diary:'日記',fort:'今日運勢',adv:'建議',mind:'心態'};
 const DICON={diary:'📖',fort:'💗',adv:'🌱',mind:'🌸'};
 let DOPEN=new Set(['diary']); // 手機版展開中的牌位
-const dTrunc=t=>{t=String(t||'');return t.length>9?t.slice(0,9)+'…':t};
 function dEvList(d){return typeof d.evs==='string'?d.evs.split('\n'):[d.ev1||'',d.ev2||'',d.ev3||'']}
 function dEvText(d){if(typeof d.evs==='string')return d.evs;return [d.ev1||'',d.ev2||'',d.ev3||''].join('\n').replace(/\n+$/,'')}
-function dEvChips(k){
-  const d=DDRAFT,L=dEvList(d),evs=L.map((x,i)=>[i+1,String(x).trim()]).filter(([,x])=>x);
-  if(!evs.length)return '<span class="hint">先在上面寫今天發生的事（換行算一件），這裡就能直接點</span>';
-  return evs.map(([i,x])=>`<button type="button" class="mchip ev" data-ek="${k}" data-v="${i}" aria-pressed="${d['e_'+k]===String(i)}">${rEsc(dTrunc(x))}</button>`).join('')+`<button type="button" class="mchip ev" data-ek="${k}" data-v="none" aria-pressed="${d['e_'+k]==='none'}">都沒有</button>`;
+const DLEGACYEV=DK.flatMap(([k,n])=>[[k,n+'・塔羅'],['ln_'+k,n+'・雷諾曼']]).concat([['lena','雷諾曼・舊版共用']]);
+function dHistoricalEvents(d){
+  const events=dEvList(d);
+  return DLEGACYEV.flatMap(([k,name])=>{
+    const link=d['e_'+k],note=d['ev_'+k];
+    if(!link&&!note)return [];
+    const text=d.legacyEventText?.[k]??String(events[Number(link)-1]||'').trim();
+    const event=link==='none'?'都沒有對上':link?(text||'原第 '+link+' 行（目前沒有事件文字）'):'';
+    return [{name,event,note}];
+  });
+}
+// 舊的 e_* 指向事件行號。首次編輯全天事件時，先保存舊連結對應的文字。
+function dSetEventText(d,value){
+  if(value===dEvText(d))return;
+  const events=dEvList(d);
+  for(const [k] of DLEGACYEV){
+    const link=d['e_'+k];
+    if(!link||link==='none')continue;
+    d.legacyEventText??={};
+    d.legacyEventText[k]??=String(events[Number(link)-1]||'').trim();
+  }
+  d.evs=value;
+}
+function dHistoricalEventsBox(d){
+  const rows=dHistoricalEvents(d);
+  if(!rows.length)return '';
+  return `<details class="dold dhistory"><summary>歷史事件關聯與補充</summary><ul>${rows.map(({name,event,note})=>`<li><b>${name}</b>${event?`<div>對上的事：${rEsc(event)}</div>`:''}${note?`<div>補充：${rEsc(note)}</div>`:''}</li>`).join('')}</ul></details>`;
 }
 function dDefTab(d){const saved=!!DMAP[d.date],full=d.diary.c&&d.fortune.slice(0,DFP.length).every(c=>c.c);
   const eve=dEvList(d).some(x=>String(x).trim())||d.gpt||DK.some(([k])=>d['m_'+k]||d['e_'+k]||d['re_'+k]||d['re_ln_'+k]);
   if(!saved||!full)return 'am';if(eve||d.date<rToday()||new Date().getHours()>=15)return 'pm';return 'am'}
 function dSaveBar(am){return `<div class="panel dsavebar"><div class="btns"><button type="button" class="btn" id="dsave">💾 儲存</button>${am?'<button type="button" class="btn ghost" data-dtab="pm">晚上復盤 →</button>':''}${DMAP[DDRAFT.date]?'<button type="button" class="btn ghost" id="ddel">刪除這天</button>':''}</div><p class="msg dsv" role="status"></p></div>`}
-// 今日實際發生：沿用原本的「對上哪件事」「吻合程度」「補充」
-function dEvBlock(k,name,q){const d=DDRAFT;
-  return `<div class="dsub"><p class="dsl">✏️ 今日實際發生</p>${q?`<p class="hint dq2">${q}</p>`:''}
-    <div class="mchips evc" data-evk="${k}" role="group" aria-label="${name}對上哪件事">${dEvChips(k)}</div>
-    <div class="mchips" role="group" aria-label="${name}吻合程度">${DMATCH.map(m=>`<button type="button" class="mchip" data-m="${k}" data-v="${m}" aria-pressed="${d['m_'+k]===m}">${m}</button>`).join('')}</div>
-    <input class="dnote" data-d="ev_${k}" value="${rEsc(d['ev_'+k])}" placeholder="補充（選填）" aria-label="${name}補充"></div>`}
+function dMatchBlock(d,k,name){
+  return `<div class="dsub"><p class="dsl">吻合程度</p>
+    <div class="mchips" role="group" aria-label="${name}吻合程度">${DMATCH.map(m=>`<button type="button" class="mchip" data-m="${k}" data-v="${m}" aria-pressed="${d['m_'+k]===m}">${m}</button>`).join('')}</div></div>`;
+}
 function dTPick(d,k){
   if(k==='diary')return `<div class="dcpick"><select id="dcard" aria-label="日記牌：選牌">${rCardOpts(d.diary.c)}</select><div class="dcrow"><label class="rv"><input type="checkbox" id="drev"${d.diary.r?' checked':''}>逆位</label><button type="button" class="hdraw" id="drand">🔮 幫我抽一張</button></div></div>`;
   const i=d.fortune.findIndex(c=>c.p===DNAME[k]);if(i<0)return '';const c=d.fortune[i];
@@ -92,16 +125,17 @@ function dTPick(d,k){
 const dLnFig=a=>`<div class="dlimgs">${a.map(x=>`<figure><div class="pc">${x.c?lnFace(x):'雷'}</div><figcaption>${x.c?rEsc(x.c):'未選'}</figcaption></figure>`).join('')}</div>`;
 // 一個牌位：上方塔羅，下方這個牌位自己的雷諾曼
 function dPosCard(d,k,pm){
-  const q=(DK.find(x=>x[0]===k)||[])[2],name=DNAME[k],c=dCardOf(d,k),open=DOPEN.has(k),G=dLnGroupOf(d,k),Gc=G?G.filter(x=>x.c):[];
+  const name=DNAME[k],c=dCardOf(d,k),open=DOPEN.has(k),G=dLnGroupOf(d,k),Gc=G?G.filter(x=>x.c):[];
   let h=`<section class="dpc${open?' open':''}" data-pk="${k}"><button type="button" class="dph" data-pt="${k}" aria-expanded="${open}"><span class="dpi" aria-hidden="true">${DICON[k]}</span><span class="dpt">${name}・${dCardTag(c)}</span>${Gc.length?`<span class="dpln">雷 ${Gc.length}</span>`:''}<span class="dpchev" aria-hidden="true"></span></button><div class="dpb">`;
   h+=`<div class="dtz"><div class="pc dpcimg">${c&&c.c?rFace(c):'?'}</div>${pm?'':dTPick(d,k)}</div>`;
   h+=`<div class="dsub"><p class="dsl t">塔羅解讀（早上）</p>${pm?dRO(d['in_'+k]):dTx('in_'+k,name+'：塔羅早上解讀','我認為這張牌的意思（幾個關鍵字也可以）')}</div>`;
-  if(pm)h+=dEvBlock(k,name,q)+`<div class="dsub"><p class="dsl">🌙 晚上重新理解</p>${dTx('re_'+k,name+'：塔羅晚上重新理解','回頭看，這張牌想說的是…')}</div>`;
+  if(pm)h+=dMatchBlock(d,k,name+'塔羅')+`<div class="dsub"><p class="dsl">🌙 晚上重新理解</p>${dTx('re_'+k,name+'：塔羅晚上重新理解','回頭看，這張牌想說的是…')}</div>`;
   h+=`<div class="dlz"><p class="dsl ln">🔮 雷諾曼補充・${name}</p>`;
   if(pm){
-    if(Gc.length)h+=dLnFig(Gc)+`<div class="dsub"><p class="dsl t">雷諾曼解讀（早上）</p>${dRO(d['in_ln_'+k])}</div>`+dEvBlock('ln_'+k,name+'雷諾曼','這組雷諾曼對上今天哪件事？')+`<div class="dsub"><p class="dsl">🌙 晚上重新理解</p>${dTx('re_ln_'+k,name+'：雷諾曼晚上重新理解','回頭看，這組雷諾曼補充了什麼…')}</div>`;
+    if(Gc.length)h+=dLnFig(Gc)+`<div class="dsub"><p class="dsl t">雷諾曼解讀（早上）</p>${dRO(d['in_ln_'+k])}</div>`+dMatchBlock(d,'ln_'+k,name+'雷諾曼')+`<div class="dsub"><p class="dsl">🌙 晚上重新理解</p>${dTx('re_ln_'+k,name+'：雷諾曼晚上重新理解','回頭看，這組雷諾曼補充了什麼…')}</div>`;
     else h+='<p class="hint">這個位置沒有雷諾曼補充。</p>';
   }else{
+    if(Gc.length)h+=dLnFig(Gc);
     h+=dLnInline(d,k);
     if(G)h+=`<div class="dsub"><p class="dsl t">雷諾曼解讀（早上）</p>${dTx('in_ln_'+k,name+'：雷諾曼早上解讀','兩張牌組合起來的意思')}</div>`;
   }
@@ -110,10 +144,10 @@ function dPosCard(d,k,pm){
 // 今日整體雷諾曼：獨立抽的牌，不屬於任何塔羅牌位
 function dLwBox(d,pm){
   const W=d.lenw?d.lenw.cards:null,key=dLwKey(d);
-  let h=`<div class="panel dlw"><h3>🎲 今日整體雷諾曼</h3><p class="hint" style="margin:0">獨立抽的牌，和各位置補充的雷諾曼分開記錄；雷諾曼沒有逆位。</p>`;
+  let h=`<div class="panel dlw"><h3>🎲 今日整體雷諾曼</h3><p class="hint" style="margin:0">獨立洗牌，和各位置補充的雷諾曼分開記錄，可以抽到相同的牌；雷諾曼沒有逆位。</p>`;
   if(!pm){h+=`<label class="lnaon lnwon"><input type="checkbox" id="dlwon"${W?' checked':''}> 抽今日整體雷諾曼</label>`;
-    if(W){const used=dLnUsed(d);
-      h+=`<div class="lngrp"><div class="lnhd"><b class="lnb">整</b><span>抽</span><span class="lnwn">${[2,3].map(n=>`<button type="button" class="mchip" data-dln="${n}" aria-pressed="${W.length===n}">${n===2?'兩張':'三張'}</button>`).join('')}</span></div><p class="hint" style="margin:0">會記住你選的張數，之後每天照這個張數。</p><div class="lnpair lw">${W.map((x,j)=>`<div class="lnone" data-lw="${j}"><select class="dlws" aria-label="今日整體雷諾曼：選牌">${lnOpts(x.c,used)}</select><small>${x.c?rEsc(lnKw(x.c)):'&nbsp;'}</small></div>`).join('')}</div><div class="btns" style="margin:0"><button type="button" class="btn ghost" id="dlrand">🔮 幫我抽</button></div></div>`}}
+    if(W){const used=dLwUsed(d);
+      h+=`<div class="lngrp"><div class="lnhd"><b class="lnb">整</b><span>抽</span><span class="lnwn">${[2,3].map(n=>`<button type="button" class="mchip" data-dln="${n}" aria-pressed="${W.length===n}">${n===2?'兩張':'三張'}</button>`).join('')}</span></div><p class="hint" style="margin:0">會記住你選的張數，之後每天照這個張數。</p><div class="lnask"><p class="lnaskt" id="dlwask">請給我 ${W.length} 張雷諾曼牌，補充這個牌位的具體訊息。</p><button type="button" class="lnk" id="dlwaskcp">📋 複製</button></div><div class="lnpair lw">${W.map((x,j)=>`<div class="lnone" data-lw="${j}"><select class="dlws" aria-label="今日整體雷諾曼：選牌">${dLnOpts(x.c,used)}</select><small>${x.c?rEsc(lnKw(x.c)):'&nbsp;'}</small></div>`).join('')}</div>${dLnWarn('w')}<div class="btns" style="margin:0"><button type="button" class="btn ghost" id="dlrand">🔮 幫我抽</button></div></div>`}}
   const shown=W?W.filter(x=>x.c):[];
   h+=`<div class="dlwg">${shown.length?dLnFig(shown):''}<div class="dlwt">`;
   if(W||d[key])h+=`<div class="dsub"><p class="dsl t">整體雙牌組合解讀（早上）${key==='in_lena'?' <small>舊紀錄的雷諾曼解讀</small>':''}</p>${pm?dRO(d[key]):dTx(key,'今日整體雷諾曼：早上解讀','兩張牌組合起來，今天整體的訊息')}</div>`;
@@ -132,9 +166,9 @@ function dEditor(){
     +(d.sum1||d.sum2||d.sum3||d.sum4?dIn('sum1','今天發生了（舊欄位）')+dIn('sum2','事情的發展是（舊欄位）')+dIn('sum3','當時我的感受是（舊欄位）')+dIn('sum4','我可以採取的方向是（舊欄位）'):'')
     +(d.hit||d.fhit?`<p class="hint">舊的分數：日記牌呼應 ${rEsc(d.hit||'－')}／5、運勢準確度 ${rEsc(d.fhit||'－')}／5</p>`:'');
   const oldDeep=DK.map(([k,name])=>(d['b_'+k]||d['u_'+k]||d['pm_'+k])?`<p class="dgrp">${name}・${dCardTag(dCardOf(d,k))}</p>${d['b_'+k]?dIn('b_'+k,'圖像或牌義依據（舊欄位）'):''}${d['u_'+k]?dIn('u_'+k,'不吻合／尚未確認（舊欄位）'):''}${d['pm_'+k]?dIn('pm_'+k,'個人牌義（舊欄位）'):''}`:'').join('')+(d.best?dIn('best','哪個聯想最有圖像依據？（舊欄位）'):'')+(d.forced?dIn('forced','哪個聯想可能是硬套？（舊欄位）'):'')+(d.ask?dIn('ask','還想釐清的問題（舊欄位）'):'');
-  // 舊版的雷諾曼共用欄位：原樣保留，可以看也可以改
-  const evl=dEvList(d),oldEv=ek=>ek==='none'?'都沒有對上':(ek&&evl[+ek-1]?String(evl[+ek-1]).trim():'');
-  const oldLn=((!dLegacyLnW(d)&&d.in_lena)||d.e_lena||d.m_lena||d.ev_lena)?`<p class="dgrp">雷諾曼・舊版共用的解讀</p>${!dLegacyLnW(d)&&d.in_lena?dIn('in_lena','我認為這組雷諾曼的意思（舊欄位）'):''}${d.e_lena||d.m_lena?`<p class="hint">對上的事：${rEsc(oldEv(d.e_lena)||'－')}；吻合程度：${rEsc(d.m_lena||'－')}</p>`:''}${d.ev_lena?dIn('ev_lena','補充（舊欄位）'):''}`:'';
+  // 舊版雷諾曼共用解讀仍可編輯，事件關聯及補充集中在全天事件下方。
+  const oldSharedReading=!dLegacyLnW(d)&&d.in_lena;
+  const oldLn=oldSharedReading||d.m_lena?`<p class="dgrp">雷諾曼・舊版共用的解讀</p>${oldSharedReading?dIn('in_lena','我認為這組雷諾曼的意思（舊欄位）'):''}${d.m_lena?`<p class="hint">吻合程度：${rEsc(d.m_lena)}</p>`:''}`:'';
   const extra=d.fortune.slice(DFP.length);
   const head=`<div class="panel"><h3>${d.date===rToday()?'今天':rEsc(d.date.replace(/-/g,'/'))}</h3>
   <label class="fl">日期<input type="date" id="ddate" value="${rEsc(d.date)}"></label>
@@ -149,7 +183,8 @@ function dEditor(){
   ${extra.length?`<p class="dgrp">加抽的牌</p>${extra.map((c,j)=>dRowF(j+DFP.length,c)).join('')}<div class="pv"><div class="pvrow" id="fpv">${dFpv()}</div></div>`:''}
   </div>`+grid+`<div class="dbots">${dLwBox(d,false)}</div>`+dSaveBar(true);
   return head+`<div class="panel"><h3>🌜 晚上・復盤解讀</h3>
-  <label class="fl dgrp2">今天實際發生的事<textarea rows="4" data-d="evs" placeholder="想到什麼就寫，換行就算一件事。&#10;例：對圖的廠商態度很差，我很生氣&#10;朋友來跟我說謝謝">${rEsc(dEvText(d))}</textarea></label>
+  <label class="fl dgrp2">今天實際發生的事<textarea rows="4" data-d="evs" placeholder="想到什麼就寫，一行記一件事。">${rEsc(dEvText(d))}</textarea></label>
+  ${dHistoricalEventsBox(d)}
   <p class="hint" style="margin:0">早上的解讀在這裡只能看；要修改早上的內容，請切回「🌙 早上」。</p>
   ${extra.some(c=>c.c)?`<div class="pv"><div class="pvrow">${extra.filter(c=>c.c).map(c=>`<div><div class="pc">${rFace(c)}</div><span class="pvl">${rEsc(c.p)}</span></div>`).join('')}</div></div>`:''}
   </div>`+grid+`<div class="dbots two">${dRelBox()}${dLwBox(d,true)}</div>
@@ -164,7 +199,6 @@ function dFpv(){return DDRAFT.fortune.slice(DFP.length).map((c,j)=>`<div><div cl
 function dMd(){
   const d=DDRAFT,ct=c=>c&&c.c?c.c+(c.r?'（逆位）':''):'（未選）',L=[];
   const order=[['diary','日記'],['fort','運勢'],['adv','建議'],['mind','心態']];
-  const evl=dEvList(d),evt=k=>{const ek=d['e_'+k],et=ek==='none'?'都沒有對上':(ek&&evl[+ek-1]?String(evl[+ek-1]).trim():''),en=d['ev_'+k];return et+(en?(et?'（'+en+'）':en):'')};
   const kw=c=>{const k=lnKw(c);return k?c+'＝'+k:c};
   L.push(`# ${d.date.replace(/-/g,'/')}｜每日塔羅日記`,'','## 今日抽牌');
   order.forEach(([k,n])=>L.push(`- ${n}：${ct(dCardOf(d,k))}`));
@@ -172,22 +206,36 @@ function dMd(){
   if(d.lena&&d.lena.cards.some(x=>x.c)){const by=new Map();d.lena.cards.filter(x=>x.c).forEach(x=>{if(!by.has(x.to))by.set(x.to,[]);by.get(x.to).push(x.c)});by.forEach((a,to)=>L.push(`- 雷諾曼補充「${dLnPos(to)}」：${a.join('＋')}`))}
   if(d.lenw&&d.lenw.cards.some(x=>x.c))L.push(`- 今日整體雷諾曼：${d.lenw.cards.filter(x=>x.c).map(x=>x.c).join('＋')}`);
   L.push('','（日記牌是一早睡醒直接翻的；運勢、建議、心態是針對今天一整天，心態指我問這個問題的當下，用什麼心態面對今天。每個位置的雷諾曼只補充那一張塔羅；今日整體雷諾曼是另外獨立抽的。）');
-  const evs=evl.map(x=>String(x).trim()).filter(Boolean);
+  const evs=dEvList(d).map(x=>String(x).trim()).filter(Boolean);
   if(evs.length){L.push('','## 今天實際發生的事');evs.forEach((x,i)=>L.push(`${i+1}. ${x}`))}
   L.push('','## 單張牌');
   order.forEach(([k,n])=>{const c=dCardOf(d,k);if(!c||!c.c)return;
-    L.push('',`### ${n}：${ct(c)}`,`- 我認為的意思（早上）：${d['in_'+k]||''}`,`- 今天發生了什麼：${evt(k)}`,`- 是否符合：${d['m_'+k]||''}`);
+    L.push('',`### ${n}：${ct(c)}`,`- 我認為的意思（早上）：${d['in_'+k]||''}`,`- 是否符合：${d['m_'+k]||''}`);
     if(d['re_'+k])L.push(`- 晚上重新理解：${d['re_'+k]}`);
     if(d['b_'+k])L.push(`- 圖像或牌義依據：${d['b_'+k]}`);
     if(d['u_'+k])L.push(`- 不吻合／尚未確認：${d['u_'+k]}`);
     if(d['pm_'+k])L.push(`- 我的新牌感：${d['pm_'+k]}`);
     const G=(dLnGroupOf(d,k)||[]).filter(x=>x.c);
-    if(G.length){L.push(`- 雷諾曼補充：${G.map(x=>x.c).join('＋')}`,`  - 關鍵字：${G.map(x=>kw(x.c)).join('；')}`,`  - 我認為的意思（早上）：${d['in_ln_'+k]||''}`,`  - 今天發生了什麼：${evt('ln_'+k)}`,`  - 是否符合：${d['m_ln_'+k]||''}`);
+    if(G.length){L.push(`- 雷諾曼補充：${G.map(x=>x.c).join('＋')}`,`  - 關鍵字：${G.map(x=>kw(x.c)).join('；')}`,`  - 我認為的意思（早上）：${d['in_ln_'+k]||''}`,`  - 是否符合：${d['m_ln_'+k]||''}`);
       if(d['re_ln_'+k])L.push(`  - 晚上重新理解：${d['re_ln_'+k]}`)}});
   if(d.lenw&&d.lenw.cards.some(x=>x.c)){const W=d.lenw.cards.filter(x=>x.c);
     L.push('',`### 今日整體雷諾曼：${W.map(x=>x.c).join('＋')}`,`- 關鍵字：${W.map(x=>kw(x.c)).join('；')}`,`- 整體解讀（早上）：${d[dLwKey(d)]||''}`);
     if(d.lw_sum)L.push(`- 今日整體心得：${d.lw_sum}`)}
-  if(!dLegacyLnW(d)&&(d.in_lena||d.e_lena||d.m_lena||d.ev_lena))L.push('','### 雷諾曼（舊版共用的解讀）',`- 我認為的意思：${d.in_lena||''}`,`- 今天發生了什麼：${evt('lena')}`,`- 是否符合：${d.m_lena||''}`);
+  const oldSharedReading=!dLegacyLnW(d)&&d.in_lena;
+  if(oldSharedReading||d.m_lena){
+    L.push('','### 雷諾曼（舊版共用的解讀）');
+    if(oldSharedReading)L.push(`- 我認為的意思：${oldSharedReading}`);
+    if(d.m_lena)L.push(`- 是否符合：${d.m_lena}`);
+  }
+  const historical=dHistoricalEvents(d);
+  if(historical.length){
+    L.push('','## 歷史事件關聯與補充');
+    historical.forEach(({name,event,note})=>{
+      L.push(`- ${name}`);
+      if(event)L.push(`  - 對上的事：${event}`);
+      if(note)L.push(`  - 補充：${note}`);
+    });
+  }
   if(d.deep)L.push('','## 我的牌感筆記',d.deep);
   const rel=[['日記牌 × 今天的運勢',d.rel1],['建議 × 心態',d.rel2],['其他組合',d.rel3],['對應不同事件的牌',d.rel4]].filter(x=>x[1]);
   if(rel.length){L.push('','## 我看到的牌與牌互動（塔羅）');rel.forEach(([k,v])=>L.push(`- ${k}：${v}`))}
@@ -276,26 +324,31 @@ async function dFlush(){
 (function(){
   const box=document.getElementById('diaryBody');
   const syncF=()=>{if(DMORN===null)DMORN=true;const y=window.scrollY;dDrawEd();window.scrollTo(0,y);dQueue()};
-  box.addEventListener('change',e=>{const t=e.target,fi=t.closest('[data-fi]');
+  box.addEventListener('change',e=>{const t=e.target,fi=t.closest('[data-fi]');DLN_WARN=null;
     if(t.id==='dlnon'||t.id==='dlwon')delete DDRAFT._lnAsk;
     if(t.id==='dlnon'){if(t.checked)DDRAFT.lena=DDRAFT._lenaOff||dLaBlank();else{DDRAFT._lenaOff=DDRAFT.lena;delete DDRAFT.lena}lnPref('fz-tarot-lna-d',t.checked);syncF()}
     else if(t.id==='dlwon'){if(t.checked)DDRAFT.lenw=DDRAFT._lenwOff||dLwBlank();else{DDRAFT._lenwOff=DDRAFT.lenw;delete DDRAFT.lenw}lnPref('fz-tarot-lnw-d',t.checked);syncF()}
-    else if(t.classList.contains('dls')&&DDRAFT.lena){const x=DDRAFT.lena.cards[+t.closest('[data-li]').dataset.li];if(x){x.c=t.value;syncF()}}
-    else if(t.classList.contains('dlws')&&DDRAFT.lenw){const x=DDRAFT.lenw.cards[+t.closest('[data-lw]').dataset.lw];if(x){x.c=t.value;syncF()}}
+    else if(t.classList.contains('dls')&&DDRAFT.lena){const j=+t.closest('[data-li]').dataset.li,x=DDRAFT.lena.cards[j];if(x){const u=dLnUsedAt(DDRAFT,x.to,j);if(t.value&&u.has(t.value)){DLN_WARN={k:'g'+x.g,msg:`「${t.value}」${dLnSetName(x.to)}這組已經抽過，同一組不能重複，請換一張。`};t.value=x.c||''}else x.c=t.value;syncF()}}
+    else if(t.classList.contains('dlws')&&DDRAFT.lenw){const j=+t.closest('[data-lw]').dataset.lw,x=DDRAFT.lenw.cards[j];if(x){const u=dLwUsed(DDRAFT,j);if(t.value&&u.has(t.value)){DLN_WARN={k:'w',msg:`「${t.value}」今日整體雷諾曼這組已經抽過，同一組不能重複，請換一張。`};t.value=x.c||''}else x.c=t.value;syncF()}}
     else if(t.classList.contains('dlto')&&DDRAFT.lena){const g=+t.closest('[data-dlg]').dataset.dlg;DDRAFT.lena.cards.forEach(x=>{if(x.g===g)x.to=t.value});syncF()}
     else if(t.id==='dcard'){DDRAFT.diary.c=t.value;syncF()}
     else if(t.id==='drev'){DDRAFT.diary.r=t.checked;syncF()}
     else if(t.id==='ddate'){if(t.value)dLoad(t.value)}
     else if(fi&&t.classList.contains('fcs')){DDRAFT.fortune[+fi.dataset.fi].c=t.value;syncF();dFRefresh()}
     else if(fi&&t.classList.contains('frc')){DDRAFT.fortune[+fi.dataset.fi].r=t.checked;syncF()}
-    else if(t.dataset.d){DDRAFT[t.dataset.d]=t.value;dQueue()}});
+    else if(t.dataset.d){
+      if(t.dataset.d==='evs')dSetEventText(DDRAFT,t.value);else DDRAFT[t.dataset.d]=t.value;
+      dQueue();
+    }});
   box.addEventListener('input',e=>{const t=e.target,fi=t.closest('[data-fi]');
-    if(t.dataset.d){DDRAFT[t.dataset.d]=t.value;dQueue();if(/^ev(s|[123])$/.test(t.dataset.d))document.querySelectorAll('#dEd .evc').forEach(c=>c.innerHTML=dEvChips(c.dataset.evk))}
+    if(t.dataset.d){
+      if(t.dataset.d==='evs')dSetEventText(DDRAFT,t.value);else DDRAFT[t.dataset.d]=t.value;
+      dQueue();
+    }
     else if(fi&&t.classList.contains('flb')){DDRAFT.fortune[+fi.dataset.fi].p=t.value;dQueue();const fp=document.getElementById('fpv');if(fp)fp.innerHTML=dFpv()}});
-  box.addEventListener('click',async e=>{const t=e.target.closest('button');if(!t)return;
+  box.addEventListener('click',async e=>{const t=e.target.closest('button');if(!t)return;DLN_WARN=null;
     if(t.dataset.pt){const k=t.dataset.pt,c=t.closest('.dpc');if(DOPEN.has(k))DOPEN.delete(k);else DOPEN.add(k);const o=DOPEN.has(k);if(c)c.classList.toggle('open',o);t.setAttribute('aria-expanded',String(o))}
     else if(t.dataset.m){const k=t.dataset.m;DDRAFT['m_'+k]=DDRAFT['m_'+k]===t.dataset.v?'':t.dataset.v;dQueue();t.parentNode.querySelectorAll('.mchip').forEach(b=>b.setAttribute('aria-pressed',DDRAFT['m_'+k]===b.dataset.v))}
-    else if(t.dataset.ek){const k=t.dataset.ek;DDRAFT['e_'+k]=DDRAFT['e_'+k]===t.dataset.v?'':t.dataset.v;dQueue();t.parentNode.querySelectorAll('.mchip').forEach(b=>b.setAttribute('aria-pressed',DDRAFT['e_'+k]===b.dataset.v))}
     else if(t.dataset.dtab){DTAB=t.dataset.dtab;dDrawEd();const ed=document.getElementById('dEd');if(ed)ed.scrollIntoView({block:'start'})}
     else if(t.id==='dsave'){
       if(!dHas(DDRAFT)){dStatus('先選今天抽到的牌再儲存喔。');return}
@@ -314,10 +367,10 @@ async function dFlush(){
     else if(t.id==='frand'){let n=parseInt(document.getElementById('fn').value,10);if(!(n>=1))n=DDRAFT.fortune.length;n=Math.min(n,20);
       while(DDRAFT.fortune.length<n)DDRAFT.fortune.push({p:'第 '+(DDRAFT.fortune.length+1)+' 張',c:'',r:false});
       const ex=new Set(DDRAFT.diary.c?[DDRAFT.diary.c]:[]);dRandIdx(n,ex).forEach((x,i)=>{DDRAFT.fortune[i].c=x.c;DDRAFT.fortune[i].r=x.r});syncF()}
-    else if(t.id==='dlrand'&&DDRAFT.lenw){const ex=new Set(DDRAFT.lena?DDRAFT.lena.cards.map(x=>x.c).filter(Boolean):[]);lnRand(DDRAFT.lenw.cards.length,ex).forEach((c,i)=>DDRAFT.lenw.cards[i].c=c);syncF()}
+    else if(t.id==='dlrand'&&DDRAFT.lenw){const ex=new Set();lnRand(DDRAFT.lenw.cards.length,ex).forEach((c,i)=>DDRAFT.lenw.cards[i].c=c);syncF()}
     else if(t.dataset.dln&&DDRAFT.lenw){const n=+t.dataset.dln,W=DDRAFT.lenw.cards;try{localStorage.setItem('fz-tarot-lna-dn',String(n))}catch(err){}while(W.length<n)W.push({c:''});W.length=n;syncF()}
     else if((t.id==='dlrandg'||t.id==='dladd3'||t.id==='dlrmg')&&DDRAFT.lena){const L=DDRAFT.lena.cards,g=+t.closest('[data-dlg]').dataset.dlg,ix=lnGroups(L).get(g)||[];
-      if(t.id==='dlrandg'){const u=new Set(L.map(x=>x.c).filter(Boolean));const emp=ix.filter(j=>!L[j].c);const tgt=emp.length?emp:ix;tgt.forEach(j=>u.delete(L[j].c));lnRand(tgt.length,u).forEach((c,k)=>L[tgt[k]].c=c)}
+      if(t.id==='dlrandg'){const emp=ix.filter(j=>!L[j].c);const tgt=emp.length?emp:ix,tg=new Set(tgt),s=dLnSet(L[ix[0]].to),u=new Set();L.forEach((x,i)=>{if(x.c&&!tg.has(i)&&dLnSet(x.to)===s)u.add(x.c)});lnRand(tgt.length,u).forEach((c,k)=>L[tgt[k]].c=c)}
       else if(t.id==='dladd3'){if(ix.length<3){const last=ix[ix.length-1];L.splice(last+1,0,{c:'',to:L[last].to,g})}}
       else{DDRAFT.lena.cards=L.filter(x=>x.g!==g);if(!DDRAFT.lena.cards.length)delete DDRAFT.lena}syncF()}
     else if(t.id==='dlrm3'&&DDRAFT.lena){DDRAFT.lena.cards.splice(+t.closest('[data-li]').dataset.li,1);syncF()}
@@ -325,6 +378,9 @@ async function dFlush(){
     else if(t.id==='dladdg'&&DDRAFT.lena){const L=DDRAFT.lena.cards;lnGroups(L);const f=DLTO.find(([v])=>!L.some(x=>x.to===v));if(f){const g=Math.max(-1,...L.map(x=>x.g))+1;L.push({c:'',to:f[0],g},{c:'',to:f[0],g})}syncF()}
     else if(t.id==='fadd'){DDRAFT.fortune.push({p:'第 '+(DDRAFT.fortune.length+1)+' 張',c:'',r:false});syncF()}
     else if(t.id==='frm'){if(DDRAFT.fortune.length>DFP.length)DDRAFT.fortune.pop();syncF()}
+    else if(t.id==='dlwaskcp'){const p=document.getElementById('dlwask'),txt=p?p.textContent:'';let ok=false;
+      try{if(navigator.clipboard&&navigator.clipboard.writeText){await navigator.clipboard.writeText(txt);ok=true}}catch(err){}
+      if(ok)t.textContent='✓ 已複製';else if(p){const r=document.createRange();r.selectNodeContents(p);const sl=getSelection();sl.removeAllRanges();sl.addRange(r);t.textContent='已選取，請按複製'}}
     else if(t.id==='dmd'){const txt=dMd(),mb=document.getElementById('dmdbox');let ok=false;
       try{if(navigator.clipboard&&navigator.clipboard.writeText){await navigator.clipboard.writeText(txt);ok=true}}catch(err){}
       document.getElementById('dmsg').textContent=ok?'已複製！貼給 GPT 討論，最後把【今日統整】貼回上面的「GPT 的統整」。':'沒辦法自動複製，請把下面的文字全選後複製，貼給 GPT。';

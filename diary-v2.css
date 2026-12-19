@@ -53,6 +53,15 @@ html.wide #dEd{grid-column:1;grid-row:1}
 html.wide #dRest{grid-column:1;grid-row:2;position:static}
 html.wide .drestb{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}
 /* 2026-12-18 今日整體雷諾曼提問文字、同組重複提示 */
-.dlw .lnask{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin:6px 0;padding:8px 10px;border:1px dashed currentColor;border-radius:8px}
-.dlw .lnaskt{margin:0;flex:1 1 14em;min-width:0;user-select:text;-webkit-user-select:text;overflow-wrap:anywhere}
+#diary .lnask{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin:6px 0;padding:8px 10px;border:1px dashed currentColor;border-radius:8px}
+#diary .lnaskt{margin:0;flex:1 1 14em;min-width:0;user-select:text;-webkit-user-select:text;overflow-wrap:anywhere}
 .lnwarn{margin:4px 0 0;color:#a33;font-weight:600;overflow-wrap:anywhere}
+/* 2026-12-20 雷諾曼 2／3／5 張切換、減少張數前的確認 */
+#diary .lnwn{gap:6px}
+#diary .lnwn .mchip{min-height:36px;padding:2px 13px}
+.dpc .lnask{padding:6px 8px;font-size:.84rem}
+.dpc .lnask .lnaskt{flex-basis:100%}
+.lncut{border:1px solid #a33;border-radius:8px;padding:8px 10px;font-size:.84rem;overflow-wrap:anywhere}
+.lncut p{margin:0 0 6px;font-weight:600;color:#a33}
+.lncut .btns{margin:0}
+@media (min-width:768px){.dlwg{grid-template-columns:fit-content(55%) minmax(0,1fr)}}
